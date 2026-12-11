@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A nullspace matrix is a nonzero $m\\times n$ matrix with entries in $\\{0,1\\}$",
+      "id": "binary-nonzero-matrix",
+      "lean_fragment": "  let isNullspaceMatrix :=\n    fun (m n : ℕ) (A : Matrix (Fin m) (Fin n) (ZMod 2)) =>\n      A ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each cell and its in-bounds neighbors immediately above, below, to the left, and to the right contain an even number of ones in total.",
+      "id": "closed-neighborhood-parity",
+      "lean_fragment": "        ∀ (i : Fin m) (j : Fin n),\n          (Finset.sum Finset.univ (fun r : Fin m =>\n            Finset.sum Finset.univ (fun c : Fin n =>\n              if (i = r ∧ j.val ≤ c.val + 1 ∧ c.val ≤ j.val + 1) ∨\n                 (j = c ∧ i.val ≤ r.val + 1 ∧ r.val ≤ i.val + 1)\n              then A r c else 0))) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is nullspace-prime if an $(n-1)\\times(n-1)$ nullspace matrix exists and for every positive proper divisor $d$ of $n$, no $(d-1)\\times(d-1)$ nullspace matrix exists.",
+      "id": "nullspace-prime",
+      "lean_fragment": "  let hasSquareNullspaceMatrix := fun (n : ℕ) =>\n    ∃ A : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2),\n      isNullspaceMatrix (n - 1) (n - 1) A\n  let isNullspacePrime := fun (n : ℕ) =>\n    hasSquareNullspaceMatrix n ∧\n      ∀ d : ℕ, 0 < d → d < n → d ∣ n → ¬ hasSquareNullspaceMatrix d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nullspace matrix is composite if it has at least one all-zero row or column.",
+      "id": "composite-nullspace-matrix",
+      "lean_fragment": "      ¬ ∃ A : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2),\n        isNullspaceMatrix (n - 1) (n - 1) A ∧\n          ((∃ i, ∀ j, A i j = 0) ∨ (∃ j, ∀ i, A i j = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is super nullspace-prime if an $(n-1)\\times(n-1)$ nullspace matrix exists and no composite nullspace matrix of that size exists.",
+      "id": "super-nullspace-prime",
+      "lean_fragment": "  let isSuperNullspacePrime := fun (n : ℕ) =>\n    hasSquareNullspaceMatrix n ∧\n      ¬ ∃ A : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2),\n        isNullspaceMatrix (n - 1) (n - 1) A ∧\n          ((∃ i, ∀ j, A i j = 0) ∨ (∃ j, ∀ i, A i j = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nullspace-prime integer $n$, is $n$ not super nullspace-prime if and only if there exists an integer $k\\ge 1$ such that $n=2^{2k}-1$?",
+      "id": "question-three-equivalence",
+      "lean_fragment": "  ∀ n : ℕ, 0 < n → isNullspacePrime n →\n    (¬ isSuperNullspacePrime n ↔ ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ (2 * k) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d694a4f3ea1deb46a192921d91a4c455fbded0a5",
+  "reading": {
+    "en": {
+      "contribution": "The target records both directions. It asks whether these integers are exactly the nullspace-primes obtained by subtracting one from a power of two with a positive even exponent.",
+      "credit": "William F. Klostermeyer posed Question Three in the first arXiv version. Theorem Nine in the same paper gives the implication from the specified numerical form to failure of super nullspace-primality.",
+      "motivation": "Question Three seeks an arithmetic characterization of the nullspace-prime integers whose associated square admits a nonzero binary nullspace matrix with an all-zero row or column.",
+      "statement": "For every nullspace-prime integer $n$, is $n$ not super nullspace-prime if and only if there exists an integer $k\\ge 1$ such that $n=2^{2k}-1$?",
+      "title": "Which nullspace-primes are not super nullspace-primes?"
+    },
+    "zh": {
+      "contribution": "形式化目标保留两个方向，询问这类零空间素数是否恰好具有二的正偶数次幂减一的形式。",
+      "credit": "William F. Klostermeyer 在预印本第一版提出问题三。同篇论文定理九给出充分方向，具有指定整数形式的数不具备超零空间素数性质。",
+      "motivation": "问题三寻求一个整数形式，刻画哪些零空间素数对应的方阵尺寸容许含有全零行或全零列的非零二元零空间矩阵。",
+      "statement": "对每个零空间素数 $n$，$n$ 不是超零空间素数是否当且仅当存在整数 $k\\ge 1$ 使 $n=2^{2k}-1$？",
+      "title": "零空间素数何时不是超零空间素数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213041-4F22-NullspacePrimesThatAreNotSuperNullspacePrimes",
+  "review_scope": {
+    "boundary_cases": "The center is counted once and out-of-bounds cells contribute nothing. A zero-dimensional matrix cannot satisfy nonzeroness. The exponent parameter starts at one, where subtraction agrees with integer subtraction.",
+    "correspondence": {
+      "conclusion": "Failure of super nullspace-primality is equivalent to being one less than a power of two whose exponent is twice the positive parameter.",
+      "correspondence": "Finite indices give the in-bounds grid and the field with two elements gives parity. The exact proper divisor test and both directions are present.",
+      "definitions": "Sections One and Two define nonzero binary nullspace matrices, composite matrices, and the two integer predicates encoded in the target.",
+      "hypotheses": "The input is a positive nullspace-prime integer. The positive proper divisor test is part of that predicate, and the exponent parameter is at least one.",
+      "reviewer": "site-review-lSq66-TmIOIEPpzn3RCuYCWL-uAmiG09uz3P9LpITHw",
+      "scope": "The frozen declaration corresponds to Question Three. Theorem Nine addresses the implication from the prescribed numerical form. Conjecture Two concerns polynomials.",
+      "source_statement": "Section Two, Question Three on page four of the first arXiv version asks for the full equivalence on nullspace-prime integers."
+    },
+    "dependencies": "The target imports Mathlib for matrices, finite sums, modular arithmetic and the natural numbers. All predicates required to state Question Three are defined within the frozen declaration.",
+    "domains": "Dimensions, positive integers and the exponent parameter are represented by natural numbers with the source bounds. Matrices have finite row and column types over the field with two elements.",
+    "nonvacuity": "The paper identifies sixty-three as a nullspace-prime and explains how a composite square of side sixty-two is obtained. Its numerical form uses parameter three.",
+    "preparer": "site-publication-d694a4f3ea1deb46a192921d91a4c455fbded0a5",
+    "reviewer": "site-review-lSq66-TmIOIEPpzn3RCuYCWL-uAmiG09uz3P9LpITHw",
+    "source_sha256": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4",
+    "target_digest": "ab24b4aa48ad289c82f8dc7516e3144a81c5de04c05505f2e3e6e134bc2025b3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William F. Klostermeyer"
+    ],
+    "locator": "Section Two, Question Three, page four.",
+    "path": "README.md",
+    "prior_credit": "William F. Klostermeyer posed the classification in Question Three. Theorem Nine of the same paper proves that integers of the stated form fail to be super nullspace-prime.",
+    "revision": "d694a4f3ea1deb46a192921d91a4c455fbded0a5",
+    "sha256": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4"
+  },
+  "source_digest": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4",
+  "sources": {
+    "README.md": {
+      "sha256": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isNullspaceMatrix :=\n    fun (m n : ℕ) (A : Matrix (Fin m) (Fin n) (ZMod 2)) =>\n      A ≠ 0 ∧\n        ∀ (i : Fin m) (j : Fin n),\n          (Finset.sum Finset.univ (fun r : Fin m =>\n            Finset.sum Finset.univ (fun c : Fin n =>\n              if (i = r ∧ j.val ≤ c.val + 1 ∧ c.val ≤ j.val + 1) ∨\n                 (j = c ∧ i.val ≤ r.val + 1 ∧ r.val ≤ i.val + 1)\n              then A r c else 0))) = 0\n  let hasSquareNullspaceMatrix := fun (n : ℕ) =>\n    ∃ A : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2),\n      isNullspaceMatrix (n - 1) (n - 1) A\n  let isNullspacePrime := fun (n : ℕ) =>\n    hasSquareNullspaceMatrix n ∧\n      ∀ d : ℕ, 0 < d → d < n → d ∣ n → ¬ hasSquareNullspaceMatrix d\n  let isSuperNullspacePrime := fun (n : ℕ) =>\n    hasSquareNullspaceMatrix n ∧\n      ¬ ∃ A : Matrix (Fin (n - 1)) (Fin (n - 1)) (ZMod 2),\n        isNullspaceMatrix (n - 1) (n - 1) A ∧\n          ((∃ i, ∀ j, A i j = 0) ∨ (∃ j, ∀ i, A i j = 0))\n  ∀ n : ℕ, 0 < n → isNullspacePrime n →\n    (¬ isSuperNullspacePrime n ↔ ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ (2 * k) - 1)\n",
+    "state": "preparing",
+    "target_digest": "ab24b4aa48ad289c82f8dc7516e3144a81c5de04c05505f2e3e6e134bc2025b3"
+  },
+  "target_id": "proposition"
+}
