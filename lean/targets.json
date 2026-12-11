@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213041-4F22-NullspacePrimesThatAreNotSuperNullspacePrimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nullspace-prime integer $n$, is $n$ not super nullspace-prime if and only if there exists an integer $k\\ge 1$ such that $n=2^{2k}-1$?",
+          "title": "Which nullspace-primes are not super nullspace-primes?",
+          "value": "The equivalence would characterize exactly which nullspace-prime integers admit a square nullspace matrix with an all-zero row or column, using the form obtained by subtracting one from a power of two with positive even exponent."
+        },
+        "zh": {
+          "statement": "对每个零空间素数 $n$，$n$ 不是超零空间素数是否当且仅当存在整数 $k\\ge 1$ 使 $n=2^{2k}-1$？",
+          "title": "零空间素数何时不是超零空间素数？",
+          "value": "该等价式将用具有正偶数指数的二的幂减一的形式，准确刻画哪些零空间素数容许相应的方形零空间矩阵具有全零行或全零列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William F. Klostermeyer"
+        ],
+        "locator": "Section Two, Question Three, page four.",
+        "path": "README.md",
+        "prior_credit": "William F. Klostermeyer posed the classification in Question Three. Theorem Nine of the same paper proves that integers of the stated form fail to be super nullspace-prime.",
+        "revision": "d694a4f3ea1deb46a192921d91a4c455fbded0a5",
+        "sha256": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4"
+      },
+      "state": "preparing",
+      "target_digest": "ab24b4aa48ad289c82f8dc7516e3144a81c5de04c05505f2e3e6e134bc2025b3"
+    }
+  }
 }
