@@ -24,6 +24,30 @@
           "value": "该等价式将用具有正偶数指数的二的幂减一的形式，准确刻画哪些零空间素数容许相应的方形零空间矩阵具有全零行或全零列。"
         }
       },
+      "review": {
+        "boundary_cases": "The center is counted once and out-of-bounds cells contribute nothing. A zero-dimensional matrix cannot satisfy nonzeroness. The exponent parameter starts at one, where subtraction agrees with integer subtraction.",
+        "correspondence": {
+          "conclusion": "Failure of super nullspace-primality is equivalent to being one less than a power of two whose exponent is twice the positive parameter.",
+          "correspondence": "Finite indices give the in-bounds grid and the field with two elements gives parity. The exact proper divisor test and both directions are present.",
+          "definitions": "Sections One and Two define nonzero binary nullspace matrices, composite matrices, and the two integer predicates encoded in the target.",
+          "hypotheses": "The input is a positive nullspace-prime integer. The positive proper divisor test is part of that predicate, and the exponent parameter is at least one.",
+          "reviewer": "site-review-lSq66-TmIOIEPpzn3RCuYCWL-uAmiG09uz3P9LpITHw",
+          "scope": "The frozen declaration corresponds to Question Three. Theorem Nine addresses the implication from the prescribed numerical form. Conjecture Two concerns polynomials.",
+          "source_statement": "Section Two, Question Three on page four of the first arXiv version asks for the full equivalence on nullspace-prime integers."
+        },
+        "dependencies": "The target imports Mathlib for matrices, finite sums, modular arithmetic and the natural numbers. All predicates required to state Question Three are defined within the frozen declaration.",
+        "domains": "Dimensions, positive integers and the exponent parameter are represented by natural numbers with the source bounds. Matrices have finite row and column types over the field with two elements.",
+        "evidence": {
+          "audit_sha256": "a729e3aeee15d8f0d2a30bf9e6d3e3aa866a745f01dafdca2720ae3acf0c9b44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d5126e2d83c6d0a2889972de77e613b804c75921e87e86f1bf034dda6ef8f10f"
+        },
+        "nonvacuity": "The paper identifies sixty-three as a nullspace-prime and explains how a composite square of side sixty-two is obtained. Its numerical form uses parameter three.",
+        "preparer": "site-publication-d694a4f3ea1deb46a192921d91a4c455fbded0a5",
+        "reviewer": "site-review-lSq66-TmIOIEPpzn3RCuYCWL-uAmiG09uz3P9LpITHw",
+        "source_sha256": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4",
+        "target_digest": "ab24b4aa48ad289c82f8dc7516e3144a81c5de04c05505f2e3e6e134bc2025b3"
+      },
       "source": {
         "authors": [
           "William F. Klostermeyer"
@@ -34,7 +58,7 @@
         "revision": "d694a4f3ea1deb46a192921d91a4c455fbded0a5",
         "sha256": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab24b4aa48ad289c82f8dc7516e3144a81c5de04c05505f2e3e6e134bc2025b3"
     }
   }

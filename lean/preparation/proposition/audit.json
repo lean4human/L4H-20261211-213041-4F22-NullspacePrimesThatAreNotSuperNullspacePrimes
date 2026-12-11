@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty row or column index type permits only the zero matrix, so empty dimensions give no witness.",
+      "clause": "binary-nonzero-matrix",
+      "conclusion": "The nonzero condition joins the neighborhood parity test to define a nullspace matrix.",
+      "definitions": "The binary entries zero and one are precisely the two elements of the residue field modulo two.",
+      "dependencies": "The matrix type and its zero element come from Mathlib, with the predicate defined locally.",
+      "hypotheses": "The candidate matrix must be nonzero, which requires at least one entry equal to one.",
+      "nonvacuity": "Table One on page one gives a four by four binary matrix with at least one entry equal to one.",
+      "quantifiers": "The definition applies to every finite rectangular matrix of the two indicated dimensions.",
+      "scope_and_credit": "The opening paragraph of Section One gives Klostermeyer’s definition over the binary entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite index types exclude cells beyond the edges. The conditional counts the center once even when both clauses hold.",
+      "clause": "closed-neighborhood-parity",
+      "conclusion": "The sum must be zero in the residue field modulo two, which is exactly even parity of the ones.",
+      "definitions": "The two clauses of the disjunction select cells in the same row or column at index distance at most one.",
+      "dependencies": "Finite sums and equality in the residue field suffice to state the condition from Section One.",
+      "hypotheses": "Each eligible matrix already satisfies the separate nonzero and binary-entry requirements.",
+      "nonvacuity": "Table One supplies a nonzero witness, and its upper left closed neighborhood contains two ones.",
+      "quantifiers": "The parity test ranges over every center cell, and its sums range over all valid row and column indices.",
+      "scope_and_credit": "Klostermeyer’s first definition uses the cell itself together with its rectilinear neighbors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor one is included when it is proper. Its side length zero cannot support a nonzero matrix.",
+      "clause": "nullspace-prime",
+      "conclusion": "Every eligible divisor must lack a square nullspace matrix with the side length associated with that divisor.",
+      "definitions": "A witness is a nonzero parity-satisfying square matrix of dimension one less than the given integer.",
+      "dependencies": "Square existence uses the local nullspace-matrix predicate and Mathlib supplies natural-number divisibility.",
+      "hypotheses": "A candidate divisor must be positive, strictly smaller than the given integer, and divide it.",
+      "nonvacuity": "The first list of nullspace-primes in Section Two includes five and sixty-three as members of the domain.",
+      "quantifiers": "The definition requires at least one square witness and tests every natural number that is a positive proper divisor.",
+      "scope_and_credit": "The definition across pages two and three uses square-matrix existence at proper divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero line requires every entry in it to vanish. Empty dimensions admit no nonzero nullspace witness.",
+      "clause": "composite-nullspace-matrix",
+      "conclusion": "One qualifying row or column is sufficient. The disjunction also includes witnesses with both.",
+      "definitions": "A composite matrix is a nullspace matrix with a full row or a full column of zeros.",
+      "dependencies": "The composite witness uses the same local matrix predicate and pointwise equality to zero.",
+      "hypotheses": "The local witness must satisfy the binary nonzero and parity conditions before a zero line can make it composite.",
+      "nonvacuity": "Table Two on page two displays a nonzero square example with an all-zero row and an all-zero column.",
+      "quantifiers": "The disjunction asks for some row whose entries all vanish or some column whose entries all vanish.",
+      "scope_and_credit": "Section Two defines a composite nullspace matrix by the presence of at least one zero row or column. The target applies this to squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the square has side zero, so square existence fails and the super nullspace-prime predicate is false.",
+      "clause": "super-nullspace-prime",
+      "conclusion": "A number is super nullspace-prime exactly when the square exists and no qualifying square has a zero row or column.",
+      "definitions": "The square nullspace witness and the composite witness have the same two index sizes, each one less than the integer.",
+      "dependencies": "The Lean definition combines local square existence with the negated existential for composite matrices.",
+      "hypotheses": "Question Three enters this predicate on the nullspace-prime domain, where square existence is already available.",
+      "nonvacuity": "Section Two gives sixty-three as a nullspace-prime with a composite square of side sixty-two, illustrating failure of the predicate.",
+      "quantifiers": "The definition requires square existence and rules out all composite witnesses at the same dimension.",
+      "scope_and_credit": "The paragraph immediately after Theorem Five on page three states both conditions and gives the example of sixty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least parameter one yields three. The nullspace-prime premise still applies, and subtraction is exact on this range.",
+      "clause": "question-three-equivalence",
+      "conclusion": "The negated super predicate is equivalent in both directions to being one less than a power of two with exponent twice the parameter.",
+      "definitions": "The local prime predicates preserve the square existence, proper divisor and zero row or column conditions.",
+      "dependencies": "The local matrix predicates suffice to state the equivalence. Theorem Nine supplies background for the implication from the prescribed form.",
+      "hypotheses": "The equivalence concerns positive nullspace-prime integers. A parameter at least one is represented faithfully by a natural number.",
+      "nonvacuity": "The paper’s example sixty-three lies in the quantified domain, has a composite square, and has the required form with parameter three.",
+      "quantifiers": "The target ranges over every positive natural number that is nullspace-prime and asks for an integer parameter at least one.",
+      "scope_and_credit": "Klostermeyer poses the complete equivalence in Question Three on page four. The preceding Conjecture Two concerns self-conjugate polynomials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d5126e2d83c6d0a2889972de77e613b804c75921e87e86f1bf034dda6ef8f10f",
+  "repository": "lean4human/L4H-20261211-213041-4F22-NullspacePrimesThatAreNotSuperNullspacePrimes",
+  "reviewer_operation": "site-review-lSq66-TmIOIEPpzn3RCuYCWL-uAmiG09uz3P9LpITHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement on README line five preserves the domain and both implications of Question Three. README lines thirteen and fifteen define the predicates needed to interpret it. The six clauses account for the binary nonzero matrix, closed-neighborhood parity, the square existence and proper divisor test, composition by a zero row or column, the super predicate, and the full numerical classification. Theorem Nine addresses the sufficient direction. The separately posed infinitude and algorithm questions have their own conclusions.",
+  "source_digest": "6c0e65239df84332299dee6980b4563aee4ef69049895cf262501378185aedf4",
+  "target_id": "proposition"
+}
